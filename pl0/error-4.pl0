@@ -1,0 +1,7 @@
+procedure p;
+begin
+end;
+
+begin
+    p := 100;
+end.

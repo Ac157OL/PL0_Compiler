@@ -1,0 +1,87 @@
+(* 功能1: 多行注释测试 - 开始 *)
+(* 这是一个测试程序
+   用于验证 PL/0 增强版的
+   所有新增功能 *)
+(* 功能1: 多行注释测试 - 结束 *)
+
+var
+  x, y, sum : integer;
+  flag : boolean;                        (* 功能2: 布尔类型声明 *)
+  mtx : array[1..3, 1..3] of integer;    (* 功能4: 多维数组 *)
+  stu : record                           (* 功能10: 记录(结构体) *)
+          id : integer;
+          passed : boolean;
+        end;
+
+(* 功能6: Pascal 风格函数 *)
+(* 功能2: 区分 boolean 和 integer 返回值 *)
+function is_even(n);
+begin
+  if odd n then is_even := false
+  else is_even := true;
+end;
+
+(* 功能5: 值-结果参数传递 (Value-Result) *)
+(* 说明: 在过程结束时，v 的值应该被拷回实参 *)
+procedure swap(var u, var v);
+var temp;
+begin
+  temp := u;
+  u := v;
+  v := temp;
+end;
+
+procedure test_exit;
+begin
+  x := 888;
+  exit;           (* 功能9: Exit 语句 *)
+  x := 0;         (* 这句不应被执行 *)
+end;
+
+begin
+  (* --- 测试 功能2 (布尔类型) & 功能7 (Else) --- *)
+  flag := true;
+  if flag then x := 1 else x := 0;
+
+  (* --- 测试 功能3 (布尔短路计算) --- *)
+  (* 如果支持短路，(x > 0) 为真时，不会计算后面的除零异常 *)
+  (* 或者是验证 logic: true OR (...) 结果必为真 *)
+  if (x > 0) or (1/0 = 0) then
+     flag := false;
+
+  (* --- 测试 功能8 (For语句) & 功能4 (数组引用) --- *)
+  sum := 0;
+  for x := 1 to 3 do
+  begin
+    for y := 1 to 3 do
+    begin
+       mtx[x, y] := x + y;
+       sum := sum + mtx[x, y];
+    end;
+  end;
+
+  (* --- 测试 功能10 (记录引用) --- *)
+  stu.id := 101;
+  stu.passed := true;
+
+  (* --- 测试 功能6 (函数调用) --- *)
+  (* 注意: 在表达式中直接调用函数 *)
+  if is_even(sum) then y := 1 else y := 0;
+
+  (* --- 测试 功能5 (值-结果参数) --- *)
+  x := 10;
+  y := 20;
+  call swap(x, y); 
+  (* 此时 x 应为 20, y 应为 10 *)
+
+  (* --- 测试 功能7 (Repeat) & 功能9 (Break) --- *)
+  x := 0;
+  repeat
+    x := x + 1;
+    if x = 5 then break; (* 跳出循环 *)
+  until x = 10;
+  (* 此时 x 应为 5 *)
+
+  call test_exit;
+  (* 此时 x 应为 888 *)
+end.

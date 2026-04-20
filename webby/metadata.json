@@ -1,0 +1,5 @@
+{
+  "name": "PL/0 Web IDE",
+  "description": "A web-based Integrated Development Environment for the PL/0 language, featuring a code editor, file manager, and remote compilation/execution output.",
+  "requestFramePermissions": []
+}

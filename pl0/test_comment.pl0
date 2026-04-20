@@ -1,0 +1,9 @@
+(* Test comment support *)
+var x, y, z;
+
+begin
+    (* This is a multi-line comment test *)
+    x := 10;
+    y := 20;
+    z := x + y  (* inline comment *)
+end.

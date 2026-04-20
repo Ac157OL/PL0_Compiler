@@ -1,0 +1,64 @@
+var
+  x, y, sum : integer;
+  flag : boolean;
+  mtx : array[1..3, 1..3] of integer;
+  stu : record
+          id : integer;
+          passed : boolean;
+        end;
+
+function is_even(n);
+begin
+  if odd n then is_even := false
+  else is_even := true;
+end;
+
+procedure swap(var u, var v);
+var temp;
+begin
+  temp := u;
+  u := v;
+  v := temp;
+end;
+
+procedure test_exit;
+begin
+  x := 888;
+  exit;
+  x := 0;
+end;
+
+begin
+  flag := true;
+  if flag then x := 1 else x := 0;
+
+  if (x > 0) or (1/0 = 0) then
+     flag := false;
+
+  sum := 0;
+  for x := 1 to 3 do
+  begin
+    for y := 1 to 3 do
+    begin
+       mtx[x, y] := x + y;
+       sum := sum + mtx[x, y];
+    end;
+  end;
+
+  stu.id := 101;
+  stu.passed := true;
+
+  if is_even(sum) then y := 1 else y := 0;
+
+  x := 10;
+  y := 20;
+  call swap(x, y); 
+
+  x := 0;
+  repeat
+    x := x + 1;
+    if x = 5 then break;
+  until x = 10;
+
+  call test_exit;
+end.
